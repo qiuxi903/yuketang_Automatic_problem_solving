@@ -137,7 +137,7 @@ impl eframe::App for App {
         ctx.request_repaint_after(Duration::from_millis(150));
     }
 
-    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+    fn on_exit(&mut self) {
         // 关窗即停：无论走到哪条退出路径，都兜底清理子进程
         core::kill_all_quiet(&self.core);
     }

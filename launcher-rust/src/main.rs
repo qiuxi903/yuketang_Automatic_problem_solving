@@ -58,6 +58,8 @@ fn main() {
             .with_title("雨课堂启动器 · 雨课堂自动化做题平台")
             .with_inner_size([1120.0, 720.0])
             .with_min_inner_size([940.0, 600.0]),
+        // 显式 wgpu：远程桌面/无独显环境 OpenGL 不可用时也能开窗（DX12 / WARP 软渲染兜底）
+        renderer: eframe::Renderer::Wgpu,
         ..Default::default()
     };
 
